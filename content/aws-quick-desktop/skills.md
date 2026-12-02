@@ -5,7 +5,7 @@ short: Skills
 title: AWS Quick Skills: SKILL.md Guide and Template | Balram R.
 description: How AWS Quick skills load, how to write a SKILL.md that triggers at the right time, and a weekly status skill you can copy, test, publish and share.
 published: 2026-11-16
-modified: 2026-11-16
+modified: 2026-12-02
 ---
 
 # Skills in AWS Quick: write one, test it, share it
@@ -19,9 +19,9 @@ Every skill is a folder, and at its top sits a file called `SKILL.md`. That file
 - a **description**: one or two sentences on what the skill is for and when to use it
 - **instructions**: the steps to follow, which can be a whole multi-step process
 
-The folder can also carry **reference files** (templates, examples, scripts) and point to the **tools** it needs, such as a connector or a built-in capability. The skill names the tools; it doesn't contain them or grant access to them. Access still comes from your connectors and permissions (Chapter 5, coming soon).
+The folder can also carry **reference files** (templates, examples, scripts) and point to the **tools** it needs, such as a connector or a built-in capability. The skill names the tools; it doesn't contain them or grant access to them. Access still comes from your connectors and permissions ([Chapter 5](/guides/aws-quick-desktop/connectors-mcp-coding-agents)).
 
-If you've used skills in Kiro or Claude Code, the idea is the same. That's useful: a method written once can travel between tools with small edits.
+If you've used skills in Kiro or Claude Code, the idea will feel familiar. In my experience a method written once travels between tools with small edits.
 
 ## Skill or agent?
 
@@ -182,7 +182,7 @@ Before writing a skill from scratch, check the Official list. Duplicating a clos
 
 ## Admin controls
 
-In a company account, admins can narrow what you can do with skills through custom permissions: turn skills off entirely, block sharing with individuals, block sharing with the whole account, or make every share wait for approval. If Share is greyed out, that's usually why. Chapter 7, coming soon, will cover the admin side.
+In a company account, admins can narrow what you can do with skills through custom permissions: turn skills off entirely, block sharing with individuals, block sharing with the whole account, or make every share wait for approval. If Share is greyed out, that's usually why. [Chapter 7](/guides/aws-quick-desktop/rolling-it-out-at-work) covers the admin side.
 
 ## FAQ
 
@@ -199,14 +199,14 @@ No. Publishing makes your draft the live version. Sharing is a separate step whe
 Not directly. Duplicate it to get your own copy, then edit that.
 
 **Can I use the same skill in Kiro or Claude Code?**
-The idea and the file name are the same, so a method usually moves across with small edits. Tool references and paths will differ between products, so test it in each one.
+In my experience the method usually moves across with small edits. Tool references and paths will differ between products, so test it in each one.
 
 **How big can a skill be?**
-On the check date, up to 6 MB per skill and up to 1,000 skills per user. Chapter 8, coming soon, will have the full limits table.
+On the check date, up to 6 MB per skill and up to 1,000 skills per user. [Chapter 8](/guides/aws-quick-desktop/troubleshooting-and-limits) has the full limits table.
 
 ## Sources
-- [Skills](https://docs.aws.amazon.com/quick/latest/userguide/skills-desktop.html)
-- [Working with chat (slash commands)](https://docs.aws.amazon.com/quick/latest/userguide/working-with-chat-desktop.html)
-- [Agents (Capabilities tab)](https://docs.aws.amazon.com/quick/latest/userguide/agents-desktop.html)
-- [AWS Quick desktop usage limits](https://docs.aws.amazon.com/quick/latest/userguide/usage-limits-desktop.html)
+- [Skills](https://docs.aws.amazon.com/quick/latest/userguide/working-with-skills.html)
+- [Using chat (slash commands)](https://docs.aws.amazon.com/quick/latest/userguide/using-quick-chat.html)
+- [Agents (Capabilities tab)](https://docs.aws.amazon.com/quick/latest/userguide/working-with-agents.html)
+- [AWS Quick usage limits](https://docs.aws.amazon.com/quick/latest/userguide/usage-limits.html)
 - [The AWS Quick skill format, AWS Quick official catalog on GitHub](https://github.com/Amazon-Quick/Amazon-Quick-official-catalog/blob/main/skills/aws-quick/agent-to-quick-skill/references/quick-skill-format.md)

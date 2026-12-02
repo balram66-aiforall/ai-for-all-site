@@ -21,6 +21,26 @@ const art = {
   'agents-routines-mission-control': `${box(0, 0, 150, 'Routine')}${box(190, 0, 150, 'Agent', 1)}${box(0, 150, 340, 'Mission Control')}
         <div class="l" style="left:150px;top:28px;width:40px"></div><div class="l v" style="left:264px;top:56px;height:94px"></div>
         <div class="l v" style="left:74px;top:56px;height:94px"></div>`,
+  // Three sign-in routes that all land on the Home screen.
+  'install-and-sign-in': `${box(0, 0, 106, 'Personal')}${box(117, 0, 106, 'Account')}${box(234, 0, 106, 'SSO')}${box(0, 150, 340, 'Home', 1)}
+        <div class="l v" style="left:52px;top:56px;height:94px"></div><div class="l v" style="left:169px;top:56px;height:94px"></div>
+        <div class="l v" style="left:286px;top:56px;height:94px"></div>`,
+  // A chat that grows into a Library item, a Space or an App.
+  'chat-spaces-library-apps': `${box(0, 0, 340, 'Chat', 1)}${box(0, 122, 160, 'Library')}${box(180, 122, 160, 'Space')}${box(0, 244, 340, 'App')}
+        <div class="l v" style="left:79px;top:56px;height:66px"></div><div class="l v" style="left:259px;top:56px;height:66px"></div>
+        <div class="l v" style="left:79px;top:178px;height:66px"></div><div class="l v" style="left:259px;top:178px;height:66px"></div>`,
+  // Quick reaching out through cloud connectors, local MCP servers and coding agents.
+  'connectors-mcp-coding-agents': `${box(0, 0, 340, 'Quick', 1)}${box(0, 150, 106, 'Cloud')}${box(117, 150, 106, 'Local')}${box(234, 150, 106, 'Kiro')}
+        <div class="l v" style="left:52px;top:56px;height:94px"></div><div class="l v" style="left:169px;top:56px;height:94px"></div>
+        <div class="l v" style="left:286px;top:56px;height:94px"></div>`,
+  // The three things Quick keeps about you.
+  'memory-knowledge-graph-privacy': `${box(0, 0, 340, 'Memories')}${box(0, 122, 340, 'Knowledge graph', 1)}${box(0, 244, 340, 'Chat history')}
+        <div class="l v" style="left:169px;top:56px;height:66px"></div><div class="l v" style="left:169px;top:178px;height:66px"></div>`,
+  // A staged rollout, from a pilot group up to everyone.
+  'rolling-it-out-at-work': `${box(0, 244, 150, 'Pilot', 1)}${box(95, 122, 150, 'Team')}${box(190, 0, 150, 'Everyone')}
+        <div class="l v" style="left:122px;top:178px;height:66px"></div><div class="l v" style="left:217px;top:56px;height:66px"></div>`,
+  // A dated card of the limits people hit first.
+  'troubleshooting-and-limits': `<div class="file"><p class="fn">Usage limits</p><p><i>chats at once:</i> 3</p><p><i>routines:</i> 20 per user</p><p><i>file upload:</i> 50 MB</p><p><i>approvals:</i> 12 hours</p><p class="rule"></p><p class="rule s"></p></div>`,
   // A SKILL.md file and its header fields.
   skills: `<div class="file"><p class="fn">SKILL.md</p><p><i>name:</i> weekly-status</p><p><i>display_name:</i> Weekly status</p><p><i>description:</i> ...</p><p><i>trigger:</i> weekly status</p><p><i>tools:</i> [...]</p><p class="rule"></p><p class="rule s"></p></div>`,
 };

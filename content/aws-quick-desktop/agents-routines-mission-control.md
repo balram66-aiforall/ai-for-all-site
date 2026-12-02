@@ -5,7 +5,7 @@ short: Agents, routines and Mission Control
 title: AWS Quick Agents, Routines & Mission Control | Balram R.
 description: Build an AWS Quick agent, put it on a routine that runs while your laptop is off, and manage every run from Mission Control. Copyable setups inside.
 published: 2026-11-16
-modified: 2026-11-16
+modified: 2026-12-02
 ---
 
 # Agents, routines and Mission Control in AWS Quick
@@ -18,7 +18,7 @@ An agent is a version of Quick with a job description. You give it instructions,
 
 Two rules shape everything else:
 
-- **An agent can only reach what you can reach.** It acts with your access, through the connectors and folders you've allowed, and within the tool permissions you've set (Chapter 5, coming soon).
+- **An agent can only reach what you can reach.** It acts with your access, through the connectors and folders you've allowed, and within the tool permissions you've set ([Chapter 5](/guides/aws-quick-desktop/connectors-mcp-coding-agents)).
 - **Each agent learns separately.** A preference you teach your meeting-prep agent doesn't leak into your writing agent. The knowledge graph of people and projects is shared, though, so every agent knows who "Priya from finance" is.
 
 ::diagram D4
@@ -37,7 +37,7 @@ What to do in the first ten minutes:
 4. Test it in chat with three real requests, including one that should fail politely.
 5. Only then publish.
 
-You can also @-mention an agent in any chat to use it inline, which opens its editor in a session tab if you want to tweak it on the spot.
+You can also @-mention an agent in any chat to bring it into that conversation.
 
 ## What's inside an agent
 
@@ -52,9 +52,11 @@ The editor has two tabs.
 - **Web search** on or off.
 - **Skills.** By default an agent can use every skill you have. Add specific skills and it's limited to those. Limiting the skills of an agent other people will use keeps it behaving the same for everyone.
 - **Spaces.** The shared content the agent reads from.
-- **Connections.** The connectors and tools it may use.
+- **Connections.** The connectors and tools it should reach for first.
 
-Each agent also gets a landing page with four tabs: **Overview** (what needs your input, plus an AI-written briefing of its recent work), **Activities** (filter by All, Needs input, Running, Routines), **Agent Files** (everything it has produced across runs) and **Settings**.
+Spaces and connections steer an agent; they don't fence it in. They're where it looks first, and when a request needs more it can still use anything else you can reach (never more than that). Skills are the exception: pick specific ones and the agent is held to them. If something must stay out of a job, the hard limit is a routine's **Uses** list, covered below.
+
+Each agent also has its own page with five tabs: **Overview** (its description and an AI-written briefing of its recent work), **Activity** (current and past runs, filtered by All or Needs input), **Routines** (the routines that run this agent, which you can switch on or off, run or create), **Capabilities** (the connectors and tools it uses) and **Context** (its Agent Files, plus its memories, which you can edit, boost or forget).
 
 A run shows **Running** while it works and **Needs input** when it's waiting on you. When it ends it's **Completed**, **Interrupted** or **Failed**. The Agents list summarises the last run, for example "Last run failed", which is the first column worth scanning each morning.
 
@@ -71,20 +73,22 @@ The agent's menu lets you set it as the default for new chats, export it to JSON
 
 ## Routines: agents on a schedule
 
-A routine wakes an agent at a set time with a set of instructions. Today the routine type on desktop is a **schedule**, for example "every weekday at 8:30 AM".
+A routine starts an agent without you. There are three kinds, named for what sets them off: a **schedule** (set times, for example every weekday at 8:30 AM), an **inbound email** routine (a message arrives at an address Quick gives the routine) and a **Quick event** routine (something happens inside Quick, such as a file landing in a Space). This chapter builds schedules, the kind most people start with.
 
-Create one in three ways: **Mission Control > Create**, the **Routines** tab on an agent's page, or just ask in chat: "every morning at 9, check my channels and summarise what I missed".
+The easiest way to make a schedule is to ask in chat: "every morning at 9, check my channels and summarise what I missed". Quick asks what it needs, then confirms before saving. You can also start from **Create** on the **Routines** page, or from the **Routines** tab on an agent's page (From chat or Manually). Ask for a test run if you like, but know that it's a real run: it takes a few minutes and does whatever the routine is allowed to do.
 
-The routine form has two tabs. **Overview** holds the settings; **Activity** is the run history.
+However you start, a schedule comes down to the same settings:
 
-| Field | What goes there |
+| Setting | What goes there |
 |---|---|
-| **Repeats** | How often and at what time. The shortest gap allowed is 15 minutes. |
-| **Custom time range** | Optional start, end and time zone. Useful for a routine that only matters during a launch. |
-| **Triggers** | The agent to run. |
+| **When** | How often and at what time, in the time zone from your Settings unless you name another. The shortest gap allowed is 15 minutes. Days of the week work; a fixed date each month doesn't. |
+| **Agent** | Which agent runs. It defaults to the one you're chatting with, and it has to be published. |
 | **Uses** | The connectors and tools this routine may use. Nothing else is available to it. |
 | **Instructions** | What to do on each run. Write it as if the agent has no memory of yesterday. |
-| **Model details** | Model (Fast, Balanced, Smart), thinking effort, whether to include memory, and whether it may split work into parallel sub-tasks. |
+| **Results** | Where the output goes: your feed unless you say otherwise; Slack or an email to you also work. |
+| **Run settings** | Mode (Fast, Balanced, Smart), thinking effort, memory, and whether it may split work into parallel sub-tasks. |
+
+To change one later, ask in chat ("push the meeting brief back to 7:45", "pause the inbox one") or open the **Routines** page, which lists every routine you have in one place.
 
 ::diagram D5
 
@@ -95,11 +99,11 @@ Two more things to plan for:
 - **Approvals pause the run.** If the routine wants to send an email and the tool is set to Ask each time, it waits. An approval you've given stays valid for 12 hours before Quick asks again.
 - **Every run costs agent hours.** A routine every 15 minutes in Smart mode adds up fast. Start daily, in Balanced, and only tighten the schedule if the result earns it.
 
-Quick also ships with built-in routines, such as the feed agent that fills your activity feed. You can change their schedule, tools, instructions and model like any other routine.
+Quick also ships with built-in routines, such as the feed agent that fills your activity feed. They sit on the Routines page next to your own.
 
 ## Mission Control
 
-Mission Control is the control room for all your agents. Click its icon in the top bar for a quick popover (runs, items waiting on you, routines), or open the full page.
+Mission Control is the control room for all your agents. Click its icon in the top bar for a quick popover (recent runs and items waiting on you), or open the full page. It watches flows as well as agents. Routines used to be managed here; they now have their own **Routines** page.
 
 ::diagram D6
 
@@ -108,8 +112,7 @@ What it's best for, roughly in order of how often you'll need it:
 1. **Unblocking.** Filter to agents that need input and approve, deny or reply in chat with a clarification.
 2. **Checking last night's runs.** Open a finished run to see what it did, the files it made, a longer summary and the events of each sub-task, then chat to follow up.
 3. **Stopping a runaway.** On a live run you can watch events as they happen, pause it or cancel it.
-4. **Managing routines** for every agent in one list, instead of opening each agent.
-5. **Usage.** The Runs this week tile opens a page with your runs and an **Agent hours** card showing how much runtime you've used. If you share agents or apps, **Creator analytics** shows how many people use them (refreshed hourly).
+4. **Usage.** The Runs this week tile opens a page with your runs and an **Agent hours** card showing how much runtime you've used. If you share agents or apps, **Creator analytics** shows how many people use them (refreshed hourly).
 
 ## Build 1: a meeting-prep agent
 
@@ -135,19 +138,20 @@ Rules:
 - Never send, accept or decline anything. This is read-only.
 ```
 
-**Capabilities:** web search off; connections to calendar, email and messaging only.
+**Capabilities:** web search off; connections to calendar, email and messaging. Those steer it; the routine's Uses list below is what holds it to them.
 
 **Test it in chat** first: "Prepare me for tomorrow's meetings." Check that every claim has a citation and that a meeting with no history says so.
 
 **Then add the routine:**
 
-| Field | Value |
+| Setting | Value |
 |---|---|
-| Repeats | Every weekday at 7:30 AM, your time zone |
-| Triggers | Meeting prep |
+| When | Every weekday at 7:30 AM, your time zone |
+| Agent | Meeting prep (published) |
 | Uses | Calendar, email, messaging |
-| Instructions | "Prepare my brief for today's meetings and post it to my feed." |
-| Model details | Balanced, thinking Low, include memory on, sub-tasks on |
+| Instructions | "Prepare my brief for today's meetings." |
+| Results | Your feed |
+| Run settings | Balanced, thinking Low, memory on, sub-tasks on |
 
 Because it only uses cloud connectors, it runs whether your laptop is open or not.
 
@@ -157,12 +161,13 @@ Because it only uses cloud connectors, it runs whether your laptop is open or no
 
 This one doesn't need a custom agent. Point a routine at the built-in **Quick** agent.
 
-| Field | Value |
+| Setting | Value |
 |---|---|
-| Repeats | Every weekday at 5:30 PM |
-| Triggers | Quick |
+| When | Every weekday at 5:30 PM |
+| Agent | Quick |
 | Uses | Your messaging connector only |
-| Model details | Fast or Balanced, thinking Off, include memory on |
+| Results | Your feed |
+| Run settings | Fast or Balanced, thinking Off, memory on |
 
 **Instructions:**
 
@@ -186,8 +191,8 @@ Run it once with the play button before you switch it on, and compare it with wh
 - **Scheduling before testing.** Run the agent by hand three times first. A routine just repeats whatever mistake it has.
 - **Editing the draft and forgetting to publish.** The routine keeps running the old version.
 - **A local step in an overnight routine.** It gets skipped while your computer sleeps. Use cloud sources for anything that must run every day.
-- **Giving every agent every tool.** Narrow the Uses list. It's safer and the agent is easier to read.
-- **One giant agent.** Two small agents with clear jobs beat one that does everything. If it's a method rather than a job, it should be a skill (Chapter 4).
+- **Giving a routine every tool.** Narrow its Uses list. It's safer, and when a run goes wrong there are fewer places to look.
+- **One giant agent.** Two small agents with clear jobs beat one that does everything. If it's a method rather than a job, it should be a skill ([Chapter 4](/guides/aws-quick-desktop/skills)).
 
 ## FAQ
 
@@ -195,7 +200,7 @@ Run it once with the play button before you switch it on, and compare it with wh
 Yes, routines run in the cloud. A run that needs your computer (a local file, the browser or local code) only runs if the computer is on with the app running and connected; otherwise that run is skipped.
 
 **How many routines can I have?**
-On the check date, up to 20 scheduled tasks per user, with at least 15 minutes between runs. Chapter 8, coming soon, will have the full limits table.
+On the check date, up to 20 scheduled tasks per user, with at least 15 minutes between runs. [Chapter 8](/guides/aws-quick-desktop/troubleshooting-and-limits) has the full limits table.
 
 **Why did my routine ignore my latest changes?**
 Routines run the published version of an agent. Publish your draft.
@@ -204,15 +209,17 @@ Routines run the published version of an agent. Publish your draft.
 Yes, after you publish and share it. Share the sources it needs too, or they'll get answers only from sources they can already see.
 
 **Where do an agent's outputs go?**
-Into its Agent Files, its Activities tab and Mission Control, and routines send their results to your feed or to a connected app.
+Into its Agent Files (on its Context tab), its Activity tab and Mission Control, and routines send their results to your feed or to a connected app.
 
 **Which mode should a routine use?**
 Start with Balanced. Use Fast for simple summaries and Smart only when accuracy really matters, because heavier modes use more agent hours.
 
 ## Sources
-- [Agents](https://docs.aws.amazon.com/quick/latest/userguide/agents-desktop.html)
-- [Mission Control](https://docs.aws.amazon.com/quick/latest/userguide/mission-control-desktop.html)
-- [Activity feed](https://docs.aws.amazon.com/quick/latest/userguide/activity-feed-desktop.html)
-- [Memories](https://docs.aws.amazon.com/quick/latest/userguide/memories-desktop.html)
-- [AWS Quick desktop usage limits](https://docs.aws.amazon.com/quick/latest/userguide/usage-limits-desktop.html)
+- [Agents](https://docs.aws.amazon.com/quick/latest/userguide/working-with-agents.html)
+- [Mission Control](https://docs.aws.amazon.com/quick/latest/userguide/mission-control.html)
+- [Routines](https://docs.aws.amazon.com/quick/latest/userguide/working-with-routines.html)
+- [Monitor an agent](https://docs.aws.amazon.com/quick/latest/userguide/monitor-agents.html)
+- [Activity feed](https://docs.aws.amazon.com/quick/latest/userguide/working-with-feed.html)
+- [Chat memory](https://docs.aws.amazon.com/quick/latest/userguide/using-quick-chat.html#chat-memory)
+- [AWS Quick usage limits](https://docs.aws.amazon.com/quick/latest/userguide/usage-limits.html)
 - [Troubleshooting](https://docs.aws.amazon.com/quick/latest/userguide/desktop-troubleshooting.html)
