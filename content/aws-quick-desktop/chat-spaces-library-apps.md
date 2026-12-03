@@ -143,6 +143,8 @@ The first two should come back cited. The third should tell you the Space doesn'
 
 An App is a small web tool Quick builds from a description: a form, a tracker, a calculator, a dashboard people click. Use one when other people need to do the same thing repeatedly and a conversation would slow them down.
 
+In an organisation account, not everyone can build one. On the check date, building Apps takes one of these access types: Admin Pro, Author Pro, Author, Enterprise or Professional. If **Apps** is missing from your navigation, ask your administrator which one you have.
+
 ::diagram D15
 
 The flow is describe, watch it build, try it, refine it by chatting, then publish and share. A few things that make it go better:

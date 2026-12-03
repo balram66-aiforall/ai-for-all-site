@@ -148,7 +148,7 @@ The common first-day problems, briefly; [Chapter 8](/guides/aws-quick-desktop/tr
 On the check date: an Apple Silicon Mac on macOS 12 or newer, or 64-bit Windows 10 or newer, with 8 GB of memory, 2 GB of disk for the install (10 GB or more if you index folders) and an internet connection.
 
 **Why does the installer say Amazon Quick?**
-The product was called Amazon Quick until November 2026, when it was renamed AWS Quick. The installer file names still use the old name. It's the same app.
+The product was called Amazon Quick until November 2026, when it was [renamed AWS Quick](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/). The installer file names still use the old name. It's the same app.
 
 **How long do I stay signed in?**
 Up to 30 days. The app renews its tokens in the background, so you'll only see the sign-in screen again when they expire or are revoked.
@@ -171,3 +171,4 @@ Most often because desktop access hasn't been switched on for your organisation 
 - [Security, privacy, and architecture of AWS Quick on desktop](https://docs.aws.amazon.com/quick/latest/userguide/desktop-security.html)
 - [Troubleshooting](https://docs.aws.amazon.com/quick/latest/userguide/desktop-troubleshooting.html)
 - [AWS Quick pricing](https://aws.amazon.com/quick/pricing/)
+- [Amazon Quick is now AWS Quick](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/)
