@@ -1,6 +1,6 @@
 // Builds the AWS Quick on desktop guide (/guides/aws-quick-desktop) from its markdown in content/aws-quick-desktop/.
 // Usage: node scripts/build-aws-quick-guide.mjs   (writes app/prototype/aws-quick-guide/data/guide.json; never hand-edit that file)
-// The words are Balram's own (written Nov 16 2026, checked against the AWS docs that day). Diagrams are HTML in diagrams/Dn.html,
+// The words are Balram's own (hub and chapters 3 and 4 written Nov 16 2026, chapters 1, 2 and 5 to 8 written Dec 2 2026; every page re-checked against the AWS docs on Dec 2). Diagrams are HTML in diagrams/Dn.html,
 // placed with a line "::diagram Dn"; the first line of each file is <!-- caption: ... -->.
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { Marked } from 'marked';
@@ -33,26 +33,28 @@ async function convert(file) {
   // FAQ: "**Question?**" then its answer on the next line becomes ### Question + paragraph, and is kept for FAQPage data.
   const faqs = [];
   let md = body.replace(/(\n## FAQ\n)([\s\S]*?)(?=\n## |\s*$)/, (_, head, block) => '\n## Frequently asked questions\n' +
-    block.replace(/^\*\*(.+?)\*\*\n(.+)$/gm, (__, q, a) => { faqs.push({ question: q, answer: a.replace(/\*\*|`/g, '') }); return `### ${q}\n\n${a}`; }));
+    block.replace(/^\*\*(.+?)\*\*\n(.+)$/gm, (__, q, a) => { faqs.push({ question: q, answer: a.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*|`/g, '') }); return `### ${q}\n\n${a}`; }));
   const ids = new Set(); const toc = []; let title = null;
-  // Each table is a scrollable region named for its section ("Table: Skill or agent?"), numbered if a section has two.
-  let section = ''; const tables = new Map();
+  // Each table is a scrollable region named for its nearest h2 or h3 ("Table: Skill or agent?"), numbered if a section has two;
+  // each code block's Copy button is named the same way, so two of them on one page can be told apart.
+  let section = ''; const tables = new Map(); const codes = new Map();
+  const named = (seen, kind) => { const n = (seen.get(section) || 0) + 1; seen.set(section, n); return `${kind}${section || title || 'overview'}${n > 1 ? ` (${n})` : ''}`; };
   const marked = new Marked({ gfm: true });
   marked.use({ renderer: {
     heading({ tokens, depth }) {
       const text = this.parser.parseInline(tokens);
       if (depth === 1) { title = plain(text); return ''; }
       let id = slug(text); while (ids.has(id)) id += '-2'; ids.add(id);
-      if (depth === 2) { toc.push({ id, text: plain(text) }); section = plain(text); }
+      if (depth === 2) toc.push({ id, text: plain(text) });
+      if (depth === 2 || depth === 3) section = plain(text);
       return `<h${depth} id="${id}">${text}</h${depth}>\n`;
     },
     code({ text, lang }) {
-      const l = (lang || '').trim();
-      return `<div class="sb-code gq-code"${l ? ` data-lang="${esc(l)}"` : ''}><div class="sb-code-bar"><span>${esc(l || 'text')}</span><button type="button" class="sb-copy" aria-label="Copy ${esc(l || 'text')}">Copy</button></div><pre tabindex="0"><code>${esc(text)}</code></pre></div>\n`;
+      const l = (lang || '').trim(); const name = esc(named(codes, ''));
+      return `<div class="sb-code gq-code"${l ? ` data-lang="${esc(l)}"` : ''}><div class="sb-code-bar"><span>${esc(l || 'text')}</span><button type="button" class="sb-copy" aria-label="Copy: ${name}">Copy</button></div><pre tabindex="0" aria-label="Code: ${name}"><code>${esc(text)}</code></pre></div>\n`;
     },
     table(token) {
-      const n = (tables.get(section) || 0) + 1; tables.set(section, n);
-      const label = `Table: ${section || title || 'overview'}${n > 1 ? ` (${n})` : ''}`;
+      const label = named(tables, 'Table: ');
       return `<div class="sb-table" role="region" aria-label="${esc(label)}" tabindex="0">${marked.Renderer.prototype.table.call(this, token)}</div>\n`;
     },
     blockquote({ tokens }) {

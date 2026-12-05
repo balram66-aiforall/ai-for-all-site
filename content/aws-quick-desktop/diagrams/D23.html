@@ -1,0 +1,22 @@
+<!-- caption: Two ways to set up desktop sign-in. Most organisations need only the first. -->
+<div class="gq-zones">
+  <div class="gq-zone gq-zone-cloud">
+    <p class="gq-zone-h">Existing sign-in method <span>the default</span></p>
+    <ul>
+      <li>Reuses whatever people already use for Quick in the browser</li>
+      <li>No app to register in your identity provider</li>
+      <li>Fine for Identity Center, IAM federation and users managed in Quick</li>
+      <li>Sessions last up to 30 days</li>
+    </ul>
+  </div>
+  <div class="gq-bridge" aria-hidden="true"><span>or</span></div>
+  <div class="gq-zone gq-zone-machine">
+    <p class="gq-zone-h">Configure Identity Provider <span>advanced</span></p>
+    <ul>
+      <li>A separate OpenID Connect app for desktop</li>
+      <li>Emails must match exactly between the two</li>
+      <li>Asymmetric token signing only; refresh tokens needed</li>
+      <li>Sessions end at 30 days or your provider's limit, whichever is sooner</li>
+    </ul>
+  </div>
+</div>

@@ -14,11 +14,11 @@ export type GuidePage = {
   published: string; modified: string; html: string; toc: { id: string; text: string }[]; faqs: { question: string; answer: string }[]; words: number;
 };
 
-// The eight chapters in reading order, as planned (Nov 16). blurb = one line for the hub's chapter list.
+// The eight chapters in reading order (planned Nov 16, all written by Dec 2). blurb = one line for the hub's chapter list.
 export const CHAPTERS = [
   { n: 1, slug: 'install-and-sign-in', title: 'Install and sign in', blurb: 'Requirements, first-launch prompts, the three ways to sign in and first-run setup.' },
   { n: 2, slug: 'chat-spaces-library-apps', title: 'Chat, Spaces, Library and Apps', blurb: 'Modes, slash commands, plan mode, deep research, Incognito, session tabs and Spaces.' },
-  { n: 3, slug: 'agents-routines-mission-control', title: 'Agents, routines and Mission Control', blurb: 'Build a meeting-prep agent and a channel digest, schedule them and run them from Mission Control.' },
+  { n: 3, slug: 'agents-routines-mission-control', title: 'Agents, routines and Mission Control', blurb: 'Build a meeting-prep agent and a channel digest, schedule them and keep watch in Mission Control.' },
   { n: 4, slug: 'skills', title: 'Skills', blurb: 'How skills load, a weekly status skill to copy, and how publishing and sharing work.' },
   { n: 5, slug: 'connectors-mcp-coding-agents', title: 'Connectors, MCP and coding agents', blurb: 'Cloud and local connectors, tool permissions, MCP setup, Kiro and Claude Code.' },
   { n: 6, slug: 'memory-knowledge-graph-privacy', title: 'Memory, knowledge graph and privacy', blurb: 'What it remembers, what each folder switch uploads, and how to reset.' },
