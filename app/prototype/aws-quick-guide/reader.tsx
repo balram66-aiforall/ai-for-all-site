@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Server-rendered guide pages; plain anchors keep router code off the page, like the shared nav. */
-/* A page of the AWS Quick on desktop guide: the guide's rail (hub and eight chapters), the article, On this page, and the
+/* A page of the AWS Quick on desktop guide: the guide's rail (hub and nine chapters), the article, On this page, and the
    previous and next pages. Same reading layout as the Second Brain OS wing (its .sb- reader and prose styles), plus .gq- parts:
    the check date and disclosure under the title, the diagrams, the From my desk note and the hub's chapter list. */
 import type { Metadata } from 'next';

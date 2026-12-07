@@ -1,6 +1,6 @@
 ---
 slug: memory-knowledge-graph-privacy
-chapter: 6
+chapter: 7
 short: Memory, knowledge graph and privacy
 title: AWS Quick Memory, Knowledge Graph and Privacy | Balram R.
 description: What AWS Quick remembers about you, how its knowledge graph is built, how to edit or delete both, what Incognito really does, and how long data is kept.
@@ -90,7 +90,7 @@ The exception that matters at work: **where your administrator delivers chat log
 - whether it **searches your conversation history** when answering
 - whether it **extracts entities from your connected services** (the knowledge graph)
 
-From the same tab you can view, edit and delete individual memories. One more to know about: among the system tools, the **Engram Builder** studies your writing in messages and chats to build a style profile so Quick can write like you. Like any system tool, you can switch it off under **Customize > Connectors** ([Chapter 5](/guides/aws-quick-desktop/connectors-mcp-coding-agents)).
+From the same tab you can view, edit and delete individual memories. One more to know about: among the system tools, the **Engram Builder** studies your writing in messages and chats to build a style profile so Quick can write like you. Like any system tool, you can switch it off under **Customize > Connectors** ([Chapter 6](/guides/aws-quick-desktop/connectors-mcp-coding-agents)).
 
 ## What AWS does with your data
 

@@ -13,7 +13,7 @@ const display = (await readFile(`${root}public/fonts/loading/cinzel-700.woff2`))
 
 const box = (x, y, w, label, accent) => `<div class="b${accent ? ' a' : ''}" style="left:${x}px;top:${y}px;width:${w}px">${label}</div>`;
 const art = {
-  // The six building blocks, from a one-off chat to a shared App.
+  // Six of the seven building blocks, from a one-off chat to a shared App (Flow has its own chapter art).
   hub: `${box(0, 0, 150, 'Chat')}${box(190, 0, 150, 'Skill', 1)}${box(0, 96, 150, 'Agent', 1)}${box(190, 96, 150, 'Routine')}${box(0, 192, 150, 'Space')}${box(190, 192, 150, 'App')}
         <div class="l" style="left:150px;top:28px;width:40px"></div><div class="l v" style="left:74px;top:56px;height:40px"></div>
         <div class="l" style="left:150px;top:124px;width:40px"></div><div class="l v" style="left:74px;top:152px;height:40px"></div>`,
@@ -29,6 +29,10 @@ const art = {
   'chat-spaces-library-apps': `${box(0, 0, 340, 'Chat', 1)}${box(0, 122, 160, 'Library')}${box(180, 122, 160, 'Space')}${box(0, 244, 340, 'App')}
         <div class="l v" style="left:79px;top:56px;height:66px"></div><div class="l v" style="left:259px;top:56px;height:66px"></div>
         <div class="l v" style="left:79px;top:178px;height:66px"></div><div class="l v" style="left:259px;top:178px;height:66px"></div>`,
+  // A flow: an input, an agent step, then a Match that picks one of three paths.
+  flows: `${box(0, 0, 340, 'Input')}${box(0, 96, 340, 'Agent step', 1)}${box(0, 192, 106, 'Billing')}${box(117, 192, 106, 'Access')}${box(234, 192, 106, 'Other')}
+        <div class="l v" style="left:169px;top:56px;height:40px"></div><div class="l v" style="left:52px;top:152px;height:40px"></div>
+        <div class="l v" style="left:169px;top:152px;height:40px"></div><div class="l v" style="left:286px;top:152px;height:40px"></div>`,
   // Quick reaching out through cloud connectors, local MCP servers and coding agents.
   'connectors-mcp-coding-agents': `${box(0, 0, 340, 'Quick', 1)}${box(0, 150, 106, 'Cloud')}${box(117, 150, 106, 'Local')}${box(234, 150, 106, 'Kiro')}
         <div class="l v" style="left:52px;top:56px;height:94px"></div><div class="l v" style="left:169px;top:56px;height:94px"></div>

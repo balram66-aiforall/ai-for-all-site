@@ -60,7 +60,7 @@ The controls that change how you work, in rough order of usefulness:
 - **Edit, retry and branches.** Edit an earlier message and rerun it, or retry the last answer. Each version is kept as a branch, so you can flip between them and compare.
 - **Context used.** A meter that fills as the chat grows. When it's high, choose **Summarize** (or `/compact`) or start fresh.
 - **Session tabs** (desktop). Documents and artifacts open in tabs beside the chat. Turn on selection mode to pick out a paragraph, image or table and feed just that into your next message.
-- **Incognito** (desktop). A private chat that neither reads nor writes memory or the knowledge graph and disappears when you leave it. Switch it on before your first message: once a chat has messages, its privacy setting is locked. [Chapter 6](/guides/aws-quick-desktop/memory-knowledge-graph-privacy) has the full picture, including one important exception for company accounts.
+- **Incognito** (desktop). A private chat that neither reads nor writes memory or the knowledge graph and disappears when you leave it. Switch it on before your first message: once a chat has messages, its privacy setting is locked. [Chapter 7](/guides/aws-quick-desktop/memory-knowledge-graph-privacy) has the full picture, including one important exception for company accounts.
 - **AFK recap** (desktop). Step away during a long task and Quick summarises what happened in that chat while you were gone.
 
 One thing chat can't do: you can't share a conversation with someone else. Export it, or share the artifact it made.

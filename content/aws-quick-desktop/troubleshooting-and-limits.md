@@ -1,11 +1,11 @@
 ---
 slug: troubleshooting-and-limits
-chapter: 8
+chapter: 9
 short: Troubleshooting and limits
 title: AWS Quick Desktop Troubleshooting and Limits | Balram R.
 description: Fixes for the AWS Quick desktop problems people hit most (sign-in, connectors, folders, routines, MCP, apps) and the full usage limits table, dated.
 published: 2026-12-02
-modified: 2026-12-02
+modified: 2026-12-06
 ---
 
 # Troubleshooting AWS Quick on desktop, and its limits
@@ -62,15 +62,18 @@ Before changing anything, work out which layer failed. Five questions, in this o
 | A long chat has become muddled | Use `/compact` or **Summarize**, or start a new chat and attach what matters |
 | Code fails because a Python package is missing | The code sandbox only has its pre-installed packages, and installing more isn't supported. Hand real development to a coding agent |
 
-### Routines and agents
+### Routines, agents and flows
 
 | Symptom | Try this |
 |---|---|
 | A routine didn't run | Check it's switched on in **Routines**, then look for a skipped or failed run in **Mission Control**. If it needs a local tool, your computer had to be on with the app running and connected at that moment |
 | A routine ran but the result is wrong | Read its instructions and its Uses list on the **Routines** page, try a stronger mode (Balanced or Smart), and run it by hand to watch what it does |
 | A routine is stuck | It's probably waiting on an approval. Mission Control shows it under the items that need you |
+| A flow run says Skipped | Something it needed was missing when it was due, most often the desktop app for a step that uses local files, the browser or a local connector |
+| A flow failed partway | Have Quick repair the step that broke, then run it again. It restarts from the first step, so check nothing early on runs twice |
+| A flow won't publish | Publish every skill it uses first, and check whether your admin requires approval |
 
-[Chapter 3](/guides/aws-quick-desktop/agents-routines-mission-control) covers routines and Mission Control in depth.
+[Chapter 3](/guides/aws-quick-desktop/agents-routines-mission-control) covers routines and Mission Control in depth, and [Chapter 5](/guides/aws-quick-desktop/flows) covers flows.
 
 ### MCP servers and coding agents
 
@@ -85,7 +88,7 @@ Before changing anything, work out which layer failed. Five questions, in this o
 | Kiro wants its own sign-in | Your Quick sign-in wasn't passed through to Kiro. Your admin needs to check the Kiro sign-in setup |
 | Kiro stops partway through a session | Quick wasn't able to renew Kiro's session; open a fresh chat with Kiro |
 
-[Chapter 5](/guides/aws-quick-desktop/connectors-mcp-coding-agents) explains how connectors and coding agents work.
+[Chapter 6](/guides/aws-quick-desktop/connectors-mcp-coding-agents) explains how connectors and coding agents work.
 
 ### Browser, voice and apps
 
@@ -150,9 +153,10 @@ These come from the pages for each feature, on the same date.
 | Local folders | Changes picked up on a fixed 30-minute scan (or **Sync now**); a fixed maximum file size for every folder |
 | Feed | Search covers the last 7 days |
 | Background tasks | 1 to 20 at once, set by **Maximum parallel tasks** |
-| Voice mode (preview) | Ends after 15 minutes with no one speaking; only in the two US Regions, Oregon and N. Virginia |
+| Voice mode (preview) | Ends after 15 minutes without a new turn; only in the two US Regions, Oregon and N. Virginia |
 | Local MCP servers | Startup timeout from 5 to 300 seconds, 30 by default |
 | Cloud MCP connectors | Fixed five-minute timeout per call; up to 100 tools per server; no custom headers |
+| Flows (checked 6 December 2026) | 100 flows owned per person, 10,000 per account; up to 50 inputs and 50 outputs per flow |
 | Apps | Four Regions; 8 dashboard visuals per app; 350 KB per stored value; 255-character storage keys; up to 50,000 rows per live visual; no source code export |
 
 Plans differ in agent hours and storage, and those numbers change more often than anything above. The [AWS Quick pricing page](https://aws.amazon.com/quick/pricing/) has the current allowances.

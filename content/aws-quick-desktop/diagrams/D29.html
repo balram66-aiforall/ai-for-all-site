@@ -1,0 +1,12 @@
+<!-- caption: One run of a flow. A failure sends the next run back to the first step, so keep side effects late. -->
+<ol class="gq-flow">
+  <li class="gq-step"><b>Something starts it</b><span>Run on its page, a request in chat, or a routine</span></li>
+  <li class="gq-ask"><b>Is everything it needs available?</b><span>for a local step, the desktop app open and connected</span>
+    <ul class="gq-fork"><li class="gq-stop"><i>No</i>the run is Skipped</li></ul></li>
+  <li class="gq-step"><b>Steps run in order</b><span>each with only its own capabilities, as the person who started it</span></li>
+  <li class="gq-ask"><b>Does a step need approval?</b><span>Smart Approvals, if on, may answer some for you</span>
+    <ul class="gq-fork"><li class="gq-wait"><i>Yes</i>Needs input until you approve or deny</li></ul></li>
+  <li class="gq-ask"><b>Did the step pass its validation?</b><span>checked after each agent step that has one</span>
+    <ul class="gq-fork"><li class="gq-wait"><i>No</i>it retries, then stops or carries on as you set</li></ul></li>
+  <li class="gq-step gq-end"><b>Completed, or Failed</b><span>a failed run starts again from step one next time</span></li>
+</ol>

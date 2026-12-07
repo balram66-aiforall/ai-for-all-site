@@ -5,7 +5,7 @@ short: Skills
 title: AWS Quick Skills: SKILL.md Guide and Template | Balram R.
 description: How AWS Quick skills load, how to write a SKILL.md that triggers at the right time, and a weekly status skill you can copy, test, publish and share.
 published: 2026-11-16
-modified: 2026-12-02
+modified: 2026-12-06
 ---
 
 # Skills in AWS Quick: write one, test it, share it
@@ -19,7 +19,7 @@ Every skill is a folder, and at its top sits a file called `SKILL.md`. That file
 - a **description**: one or two sentences on what the skill is for and when to use it
 - **instructions**: the steps to follow, which can be a whole multi-step process
 
-The folder can also carry **reference files** (templates, examples, scripts) and point to the **tools** it needs, such as a connector or a built-in capability. The skill names the tools; it doesn't contain them or grant access to them. Access still comes from your connectors and permissions ([Chapter 5](/guides/aws-quick-desktop/connectors-mcp-coding-agents)).
+The folder can also carry **reference files** (templates, examples, scripts) and point to the **tools** it needs, such as a connector or a built-in capability. The skill names the tools; it doesn't contain them or grant access to them. Access still comes from your connectors and permissions ([Chapter 6](/guides/aws-quick-desktop/connectors-mcp-coding-agents)).
 
 If you've used skills in Kiro or Claude Code, the idea will feel familiar. In my experience a method written once travels between tools with small edits.
 
@@ -37,7 +37,9 @@ The two are easy to mix up.
 
 My shortcut: **if the instructions start with "When you write a...", it's a skill. If they start with "You are responsible for...", it's an agent.** And an agent can use skills, so the best setups are usually a small agent plus two or three skills.
 
-A skill is also different from a connector. A connector gives Quick access to a tool; a skill tells it how to do the work once it's there. The [MCP and SKILL.md guide](/guides/mcp-vs-skill-orchestration) on this site covers that split in more depth.
+A skill is also different from a flow. A skill lets the agent decide the steps each time; a flow fixes them in advance. [Chapter 5](/guides/aws-quick-desktop/flows) covers flows, and a flow step can use an agent that uses your skills.
+
+And a skill is different from a connector. A connector gives Quick access to a tool; a skill tells it how to do the work once it's there. The [MCP and SKILL.md guide](/guides/mcp-vs-skill-orchestration) on this site covers that split in more depth.
 
 ## How Quick loads skills
 
@@ -182,7 +184,7 @@ Before writing a skill from scratch, check the Official list. Duplicating a clos
 
 ## Admin controls
 
-In a company account, admins can narrow what you can do with skills through custom permissions: turn skills off entirely, block sharing with individuals, block sharing with the whole account, or make every share wait for approval. If Share is greyed out, that's usually why. [Chapter 7](/guides/aws-quick-desktop/rolling-it-out-at-work) covers the admin side.
+In a company account, admins can narrow what you can do with skills through custom permissions: turn skills off entirely, block sharing with individuals, block sharing with the whole account, or make every share wait for approval. If Share is greyed out, that's usually why. [Chapter 8](/guides/aws-quick-desktop/rolling-it-out-at-work) covers the admin side.
 
 ## FAQ
 
@@ -202,7 +204,7 @@ Not directly. Duplicate it to get your own copy, then edit that.
 In my experience the method usually moves across with small edits. Tool references and paths will differ between products, so test it in each one.
 
 **How big can a skill be?**
-On the check date, up to 6 MB per skill and up to 1,000 skills per user. [Chapter 8](/guides/aws-quick-desktop/troubleshooting-and-limits) has the full limits table.
+On the check date, up to 6 MB per skill and up to 1,000 skills per user. [Chapter 9](/guides/aws-quick-desktop/troubleshooting-and-limits) has the full limits table.
 
 ## Sources
 - [Skills](https://docs.aws.amazon.com/quick/latest/userguide/working-with-skills.html)
