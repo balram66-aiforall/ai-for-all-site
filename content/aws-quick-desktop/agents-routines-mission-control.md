@@ -5,7 +5,7 @@ short: Agents, routines and Mission Control
 title: AWS Quick Agents, Routines & Mission Control | Balram R.
 description: Build an AWS Quick agent, put it on a routine that runs while your laptop is off, and manage every run from Mission Control. Copyable setups inside.
 published: 2026-11-16
-modified: 2026-12-02
+modified: 2026-12-06
 ---
 
 # Agents, routines and Mission Control in AWS Quick
@@ -18,7 +18,7 @@ An agent is a version of Quick with a job description. You give it instructions,
 
 Two rules shape everything else:
 
-- **An agent can only reach what you can reach.** It acts with your access, through the connectors and folders you've allowed, and within the tool permissions you've set ([Chapter 5](/guides/aws-quick-desktop/connectors-mcp-coding-agents)).
+- **An agent can only reach what you can reach.** It acts with your access, through the connectors and folders you've allowed, and within the tool permissions you've set ([Chapter 6](/guides/aws-quick-desktop/connectors-mcp-coding-agents)).
 - **Each agent learns separately.** A preference you teach your meeting-prep agent doesn't leak into your writing agent. The knowledge graph of people and projects is shared, though, so every agent knows who "Priya from finance" is.
 
 ::diagram D4
@@ -73,7 +73,7 @@ The agent's menu lets you set it as the default for new chats, export it to JSON
 
 ## Routines: agents on a schedule
 
-A routine starts an agent without you. There are three kinds, named for what sets them off: a **schedule** (set times, for example every weekday at 8:30 AM), an **inbound email** routine (a message arrives at an address Quick gives the routine) and a **Quick event** routine (something happens inside Quick, such as a file landing in a Space). This chapter builds schedules, the kind most people start with.
+A routine starts an agent without you. There are three kinds, named for what sets them off: a **schedule** (set times, for example every weekday at 8:30 AM), an **inbound email** routine (a message arrives at an address Quick gives the routine) and a **Quick event** routine (something happens inside Quick, such as a file landing in a Space). This chapter builds schedules, the kind most people start with. A routine can start a published flow instead of an agent; [Chapter 5](/guides/aws-quick-desktop/flows) covers that.
 
 The easiest way to make a schedule is to ask in chat: "every morning at 9, check my channels and summarise what I missed". Quick asks what it needs, then confirms before saving. You can also start from **Create** on the **Routines** page, or from the **Routines** tab on an agent's page (From chat or Manually). Ask for a test run if you like, but know that it's a real run: it takes a few minutes and does whatever the routine is allowed to do.
 
@@ -200,7 +200,7 @@ Run it once with the play button before you switch it on, and compare it with wh
 Yes, routines run in the cloud. A run that needs your computer (a local file, the browser or local code) only runs if the computer is on with the app running and connected; otherwise that run is skipped.
 
 **How many routines can I have?**
-On the check date, up to 20 scheduled tasks per user, with at least 15 minutes between runs. [Chapter 8](/guides/aws-quick-desktop/troubleshooting-and-limits) has the full limits table.
+On the check date, up to 20 scheduled tasks per user, with at least 15 minutes between runs. [Chapter 9](/guides/aws-quick-desktop/troubleshooting-and-limits) has the full limits table.
 
 **Why did my routine ignore my latest changes?**
 Routines run the published version of an agent. Publish your draft.

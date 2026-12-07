@@ -1,0 +1,7 @@
+<!-- caption: How flows start on their own, and how one flow can start the next. Routines only run published flows. -->
+<ol class="gq-stones">
+  <li><b>A trigger</b><span>A schedule, an email to the routine's address, or a file arriving in a Space.</span></li>
+  <li><b>Flow A runs</b><span>The published version, with inputs filled from the trigger, such as the email's sender and body.</span></li>
+  <li><b>Flow A finishes</b><span>That is itself a Quick event another routine can watch for.</span></li>
+  <li><b>Flow B runs</b><span>Given Flow A's name, how it ran, and its output as a PDF.</span></li>
+</ol>

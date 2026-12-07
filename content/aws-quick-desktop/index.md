@@ -5,14 +5,14 @@ short: The complete guide
 title: AWS Quick Desktop: The Complete Guide (2026) | Balram R.
 description: How AWS Quick on desktop works, what it can reach on your machine, and how I set up agents, skills, routines and connectors. Checked against AWS docs.
 published: 2026-11-16
-modified: 2026-12-02
+modified: 2026-12-06
 ---
 
 # AWS Quick on desktop: the complete guide
 
 AWS Quick on desktop is the Mac and Windows app for AWS Quick (formerly Amazon Quick). It's an AI assistant for work that can read the folders you choose, drive your browser, run code in a sandbox, and keep agents running on a schedule after you close the lid. I teach AI to a lot of people, and this is the guide I'd hand anyone starting with it: what the app is, how the pieces fit, and the setups I'd copy first.
 
-If you only have ten minutes, read [Your first hour](#your-first-hour) and the [building blocks](#the-building-blocks-chat-skill-agent-routine-space-app) table. Everything else goes deeper in eight chapters.
+If you only have ten minutes, read [Your first hour](#your-first-hour) and the [building blocks](#the-building-blocks-chat-skill-flow-agent-routine-space-app) table. Everything else goes deeper in nine chapters.
 
 ## What AWS Quick on desktop is
 
@@ -70,14 +70,14 @@ Here's the order I'd follow. Each step takes about ten minutes.
 
 1. **Install and sign in.** Apple Silicon Mac (macOS 12 or later) or 64-bit Windows 10 or later, 8 GB RAM. Use the work sign-in your admin gave you, or a personal sign-in for the Free plan. [Chapter 1](/guides/aws-quick-desktop/install-and-sign-in) covers the first-launch security prompts.
 2. **Connect two things first:** your email and calendar, and one messaging app. The first-run screen offers these, plus local files (that's step 3). Skip the rest for now.
-3. **Grant one folder, not your whole drive.** Pick a project folder. Leave indexing off until you know what you want searchable from your phone. [Chapter 6](/guides/aws-quick-desktop/memory-knowledge-graph-privacy) explains what each indexing switch uploads.
+3. **Grant one folder, not your whole drive.** Pick a project folder. Leave indexing off until you know what you want searchable from your phone. [Chapter 7](/guides/aws-quick-desktop/memory-knowledge-graph-privacy) explains what each indexing switch uploads.
 4. **Ask three real questions** about today: "What do I need to prepare for my meetings today?", "What did I miss in [channel] since Friday?", "Summarise the files in [folder] and list open decisions." Check the citations on each answer.
 5. **Save one skill.** Finish a small multi-step task in chat (a status update is perfect) and accept the offer to save the steps as a skill, or ask it to. [Chapter 4](/guides/aws-quick-desktop/skills) has a ready-made one.
 6. **Put one agent on a routine.** A morning meeting-prep agent on weekdays is the easiest win. [Chapter 3](/guides/aws-quick-desktop/agents-routines-mission-control) has the full build.
 
 At the end of the hour you've seen the three things that make the desktop app worth installing: it knows your day, it can use your files, and it keeps working when you don't.
 
-## The building blocks: chat, skill, agent, routine, Space, App
+## The building blocks: chat, skill, flow, agent, routine, Space, App
 
 People mix these up constantly, and the wrong choice makes the right result much harder. Here's how I decide.
 
@@ -87,14 +87,15 @@ People mix these up constantly, and the wrong choice makes the right result much
 |---|---|---|
 | An answer or a draft, once | **Chat** | Nothing to set up. Use `/goal` if it's a job, not a question. |
 | The same task done the same way every time, by anyone | **Skill** | A skill is a written method. Any agent can pick it up when the task comes up. |
+| A fixed series of steps that runs in the same order every time | **Flow** | You set the steps; agents handle only the ones that need judgment. [Chapter 5](/guides/aws-quick-desktop/flows) covers flows. |
 | A specialist with its own instructions, sources, tools and memory | **Agent** | An agent is who does the work and what it's allowed to touch. |
 | Work to happen without you asking | **Routine** | A routine starts an agent on a schedule, when an email arrives, or when something happens in Quick. It runs in the cloud. |
 | Answers grounded only in an agreed set of documents | **Space** | While attached, Quick answers from the Space and tells you when the answer isn't there. |
 | A reusable interactive tool for other people | **App** | For a form, a calculator or a dashboard people click, not chat with. |
 
-My rule of thumb: **start in chat, turn the method into a skill, give it to an agent when it needs its own tools or memory, and add a routine only after a manual run works.** Most people jump straight to an agent with a routine and then can't tell which part went wrong.
+My rule of thumb: **start in chat, turn the method into a skill (or a flow, if the steps never change), give it to an agent when it needs its own tools or memory, and add a routine only after a manual run works.** Most people jump straight to an agent with a routine and then can't tell which part went wrong.
 
-Two other guides on this site go deeper on single pieces: the [AWS Quick Flows guide](/guides/amazon-quick) builds a scheduled weekly report step by step, and [Combining AWS Quick, Kiro, MCP and SKILL.md](/guides/mcp-vs-skill-orchestration) covers when you need a connector and when a skill is enough.
+Two other guides on this site go deeper on single pieces: the [AWS Quick Flows guide](/guides/amazon-quick) builds a scheduled weekly report step by step (a shorter companion to Chapter 5), and [Combining AWS Quick, Kiro, MCP and SKILL.md](/guides/mcp-vs-skill-orchestration) covers when you need a connector and when a skill is enough.
 
 ## Modes, thinking effort and agent hours
 
@@ -124,7 +125,7 @@ Where Quick stands out for me is that it isn't tied to one vendor's suite: the s
 
 ## Limits worth knowing
 
-The ones people hit first, on the check date: 3 chat sessions running at once, 20 scheduled tasks per user with at least 15 minutes between runs, 50 MB per attached file, 50,000 characters of agent instructions, and approvals that expire after 12 hours. The full, dated table is in [Chapter 8, Troubleshooting and limits](/guides/aws-quick-desktop/troubleshooting-and-limits).
+The ones people hit first, on the check date: 3 chat sessions running at once, 20 scheduled tasks per user with at least 15 minutes between runs, 50 MB per attached file, 50,000 characters of agent instructions, and approvals that expire after 12 hours. The full, dated table is in [Chapter 9, Troubleshooting and limits](/guides/aws-quick-desktop/troubleshooting-and-limits).
 
 ## FAQ
 
@@ -141,10 +142,10 @@ The documented minimum is an Apple Silicon Mac (M1 or later) on macOS 12 or late
 Routines and the feed do, because they run in the cloud. A run that needs your computer (a local file, the browser, local code) only runs when the computer is on with the app running and connected.
 
 **Does AWS use my conversations to train models?**
-No. AWS's desktop security page (written for organisation accounts) says your conversations, files and personal context aren't used for model training. [Chapter 6](/guides/aws-quick-desktop/memory-knowledge-graph-privacy) covers memory, the knowledge graph, Incognito and how to delete things.
+No. AWS's desktop security page (written for organisation accounts) says your conversations, files and personal context aren't used for model training. [Chapter 7](/guides/aws-quick-desktop/memory-knowledge-graph-privacy) covers memory, the knowledge graph, Incognito and how to delete things.
 
 **Can I connect my own MCP servers?**
-Yes. On desktop, add a local connector for a server that runs on your computer or at a URL. To share a server across web, mobile and desktop, set it up as a cloud connector. [Chapter 5](/guides/aws-quick-desktop/connectors-mcp-coding-agents) walks through both.
+Yes. On desktop, add a local connector for a server that runs on your computer or at a URL. To share a server across web, mobile and desktop, set it up as a cloud connector. [Chapter 6](/guides/aws-quick-desktop/connectors-mcp-coding-agents) walks through both.
 
 **Can it use Kiro or Claude Code?**
 Yes, as coding agents. Quick hands the coding task over and reports back. Its own code sandbox blocks common coding commands, so real development goes to the coding agent.
