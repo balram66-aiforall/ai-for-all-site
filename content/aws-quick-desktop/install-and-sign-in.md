@@ -29,7 +29,7 @@ Two things that aren't on the list: Intel Macs and Linux. Quick does nothing use
 Then work out which kind of account you have, because it decides how you sign in:
 
 - **A personal account (Free, Plus or Max).** You created it yourself at aws.com/quick with an email or a social login. No AWS account was involved. New accounts start with a free month of Plus; see the [pricing page](https://aws.amazon.com/quick/pricing/) for what each plan includes today.
-- **An organisation account.** Your company set Quick up through the AWS Management Console, and you sign in the way you sign in to other work tools. If that's you and your company is on Enterprise edition, **an administrator has to switch on desktop access before the app will let you in.** If the app refuses you after a good sign-in, that's the first thing to ask about. [Chapter 7](/guides/aws-quick-desktop/rolling-it-out-at-work) covers the admin side.
+- **An organisation account.** Your company set Quick up through the AWS Management Console, and you sign in the way you sign in to other work tools. If that's you and your company is on Enterprise edition, **an administrator has to switch on desktop access before the app will let you in.** If the app refuses you after a good sign-in, that's the first thing to ask about. [Chapter 8](/guides/aws-quick-desktop/rolling-it-out-at-work) covers the admin side.
 
 ## Install on Mac or Windows
 
@@ -92,7 +92,7 @@ Granting a folder is the decision people get wrong most often, because "give it 
 2. **Allow full file context** (the full label adds "for enhanced searching"). The folder's files are uploaded and kept in a space in your account, which makes them searchable from the web and your phone as well. Turning it off later doesn't delete that space.
 3. **Index and extract into knowledge graph.** The files are uploaded and indexed, and Quick pulls out people, projects and decisions into your knowledge graph. This extraction uses part of your monthly allowance.
 
-For a first folder I'd pick one project folder, turn on Agent access only, and ask a few questions about it. Turn on the other two only when you want those files reachable away from this machine, or you want Quick to learn the relationships in them. [Chapter 6](/guides/aws-quick-desktop/memory-knowledge-graph-privacy) goes deeper on the knowledge graph and how to keep its usage in check.
+For a first folder I'd pick one project folder, turn on Agent access only, and ask a few questions about it. Turn on the other two only when you want those files reachable away from this machine, or you want Quick to learn the relationships in them. [Chapter 7](/guides/aws-quick-desktop/memory-knowledge-graph-privacy) goes deeper on the knowledge graph and how to keep its usage in check.
 
 Two details that surprise people:
 
@@ -135,7 +135,7 @@ The part most people don't expect: **the app doesn't encrypt its own folder** (`
 
 ## If something goes wrong
 
-The common first-day problems, briefly; [Chapter 8](/guides/aws-quick-desktop/troubleshooting-and-limits) has the full list.
+The common first-day problems, briefly; [Chapter 9](/guides/aws-quick-desktop/troubleshooting-and-limits) has the full list.
 
 - **The app won't open.** Restart, check the requirements and your free disk space. The last resort is deleting the `.quickwork` folder and reinstalling, which removes all local settings, folder grants and local connectors.
 - **Sign-in works in the browser but never comes back to the app.** Check for a blocked port 18080, or a VPN that inspects traffic.

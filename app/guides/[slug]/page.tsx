@@ -38,6 +38,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
           <Link className="eyebrow" href="/guides">All guides</Link>
           <h1>{pillar.heading}</h1>
           <p>{pillar.description}</p>
+          {pillar.fuller && <p><Link className="learning-action" href={pillar.fuller.href}>{pillar.fuller.label}</Link></p>}
         </section>
         <section className="content-section guide-detail-grid">
           <div className="guide-detail-panel">

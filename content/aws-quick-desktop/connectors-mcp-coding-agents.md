@@ -1,6 +1,6 @@
 ---
 slug: connectors-mcp-coding-agents
-chapter: 5
+chapter: 6
 short: Connectors, MCP and coding agents
 title: AWS Quick Connectors, MCP and Coding Agents | Balram R.
 description: Cloud connectors, local MCP servers and coding agents like Kiro in AWS Quick desktop: which to use, how tool permissions work, and limits to plan for.
@@ -64,7 +64,7 @@ On the check date, every system tool starts on, with every write operation on As
 Two worth understanding properly:
 
 - **Code execution** runs your Python or JavaScript inside a sandbox with no network access, with common libraries already installed. It's for analysis and charts, not development: the sandbox blocks common coding commands, which is what coding agents are for.
-- **Web search, URL fetching, file downloads and the remote managed browser** run in AWS's cloud, not on your machine. A page fetch can come back as a cached copy, and your company's proxy and web filters don't see these requests. If that matters to your security team, [Chapter 7](/guides/aws-quick-desktop/rolling-it-out-at-work) covers how admins turn them off.
+- **Web search, URL fetching, file downloads and the remote managed browser** run in AWS's cloud, not on your machine. A page fetch can come back as a cached copy, and your company's proxy and web filters don't see these requests. If that matters to your security team, [Chapter 8](/guides/aws-quick-desktop/rolling-it-out-at-work) covers how admins turn them off.
 
 Browser automation in **your own** browser is separate: switch on **Use my existing browser** in Settings, which uses remote debugging ([Chapter 1](/guides/aws-quick-desktop/install-and-sign-in) explains the trade-off).
 

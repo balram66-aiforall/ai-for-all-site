@@ -1,4 +1,4 @@
-/* AWS Quick on desktop, the complete guide (/guides/aws-quick-desktop): a hub and eight chapters, in the cave's reading style.
+/* AWS Quick on desktop, the complete guide (/guides/aws-quick-desktop): a hub and nine chapters, in the cave's reading style.
    Shipped in parts (Balram, Nov 16: "Ship the 3 pages first, build it"): the hub, chapter 3 and chapter 4 first. A chapter
    without a page in data/guide.json shows in the rail and the chapter list as "Coming soon", never as a link.
    The words come from content/aws-quick-desktop/*.md through scripts/build-aws-quick-guide.mjs; edit the markdown, not this data. */
@@ -14,16 +14,17 @@ export type GuidePage = {
   published: string; modified: string; html: string; toc: { id: string; text: string }[]; faqs: { question: string; answer: string }[]; words: number;
 };
 
-// The eight chapters in reading order (planned Nov 16, all written by Dec 2). blurb = one line for the hub's chapter list.
+// The nine chapters in reading order (planned Nov 16, written by Dec 2; Flows added as chapter 5 on Dec 6, Balram: "Chapter 5, refresh old page, intake build"). blurb = one line for the hub's chapter list.
 export const CHAPTERS = [
   { n: 1, slug: 'install-and-sign-in', title: 'Install and sign in', blurb: 'Requirements, first-launch prompts, the three ways to sign in and first-run setup.' },
   { n: 2, slug: 'chat-spaces-library-apps', title: 'Chat, Spaces, Library and Apps', blurb: 'Modes, slash commands, plan mode, deep research, Incognito, session tabs and Spaces.' },
   { n: 3, slug: 'agents-routines-mission-control', title: 'Agents, routines and Mission Control', blurb: 'Build a meeting-prep agent and a channel digest, schedule them and keep watch in Mission Control.' },
   { n: 4, slug: 'skills', title: 'Skills', blurb: 'How skills load, a weekly status skill to copy, and how publishing and sharing work.' },
-  { n: 5, slug: 'connectors-mcp-coding-agents', title: 'Connectors, MCP and coding agents', blurb: 'Cloud and local connectors, tool permissions, MCP setup, Kiro and Claude Code.' },
-  { n: 6, slug: 'memory-knowledge-graph-privacy', title: 'Memory, knowledge graph and privacy', blurb: 'What it remembers, what each folder switch uploads, and how to reset.' },
-  { n: 7, slug: 'rolling-it-out-at-work', title: 'Rolling it out at work', blurb: 'Desktop access, identity providers, managed deployment, MDM, network checks and security.' },
-  { n: 8, slug: 'troubleshooting-and-limits', title: 'Troubleshooting and limits', blurb: 'Fixes for the common problems and the full limits table.' },
+  { n: 5, slug: 'flows', title: 'Flows', blurb: 'Steps, logic and validations, publishing, routines that start flows, and an email triage flow to copy.' },
+  { n: 6, slug: 'connectors-mcp-coding-agents', title: 'Connectors, MCP and coding agents', blurb: 'Cloud and local connectors, tool permissions, MCP setup, Kiro and Claude Code.' },
+  { n: 7, slug: 'memory-knowledge-graph-privacy', title: 'Memory, knowledge graph and privacy', blurb: 'What it remembers, what each folder switch uploads, and how to reset.' },
+  { n: 8, slug: 'rolling-it-out-at-work', title: 'Rolling it out at work', blurb: 'Desktop access, identity providers, managed deployment, MDM, network checks and security.' },
+  { n: 9, slug: 'troubleshooting-and-limits', title: 'Troubleshooting and limits', blurb: 'Fixes for the common problems and the full limits table.' },
 ] as const;
 
 export const pages = data.pages as GuidePage[];

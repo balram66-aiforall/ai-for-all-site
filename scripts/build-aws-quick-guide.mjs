@@ -1,6 +1,6 @@
 // Builds the AWS Quick on desktop guide (/guides/aws-quick-desktop) from its markdown in content/aws-quick-desktop/.
 // Usage: node scripts/build-aws-quick-guide.mjs   (writes app/prototype/aws-quick-guide/data/guide.json; never hand-edit that file)
-// The words are Balram's own (hub and chapters 3 and 4 written Nov 16 2026, chapters 1, 2 and 5 to 8 written Dec 2 2026; every page re-checked against the AWS docs on Dec 2). Diagrams are HTML in diagrams/Dn.html,
+// The words are Balram's own (hub and chapters 3 and 4 written Nov 16 2026, chapters 1, 2 and 6 to 9 written Dec 2 2026, every page re-checked against the AWS docs on Dec 2; Flows, chapter 5, written Dec 6 2026). Diagrams are HTML in diagrams/Dn.html,
 // placed with a line "::diagram Dn"; the first line of each file is <!-- caption: ... -->.
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { Marked } from 'marked';

@@ -1,6 +1,6 @@
 ---
 slug: rolling-it-out-at-work
-chapter: 7
+chapter: 8
 short: Rolling it out at work
 title: Rolling Out AWS Quick Desktop at Work | Balram R.
 description: Turn on AWS Quick desktop for your organisation in stages: sign-in options, MDM deployment, update policies, custom permissions and approvals.

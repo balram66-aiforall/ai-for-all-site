@@ -8,6 +8,7 @@ type PillarGuide = {
   description: string;
   audience: string;
   outcomes: string[];
+  fuller?: { label: string; href: string };
   sections: { title: string; paragraphs: string[]; examples?: Example[] }[];
   faqs: GuideFaq[];
   sources: { label: string; href: string }[];
@@ -77,22 +78,23 @@ export const pillarGuides: PillarGuide[] = [
     description: "A practical guide for operations and business teams to automate recurring tasks, reporting, and multi-step processes using AWS Quick and Quick Flows.",
     audience: "Operations and business teams who repeat the same reporting or preparation task every week.",
     outcomes: ["Describe a workflow with explicit inputs and outputs", "Run a draft with safe sample data", "Schedule it with a clear human review step"],
+    fuller: { label: "The full version: Flows, chapter 5 of the AWS Quick on desktop guide", href: "/guides/aws-quick-desktop/flows" },
     sections: [
       {
         title: "Pick the part of the job worth repeating",
         paragraphs: [
-          "AWS Quick (formerly Amazon Quick) brings together AI assistance and connected business information. A Quick Flow gives recurring work a defined sequence: collect inputs, read approved sources, produce a draft, and take an action when one is configured. A process owner can describe or arrange those steps in the Flow builder. A technical teammate can help confirm the data source, its access rules, and what a failed run looks like. You can start with a file and no connected write action.",
+          "AWS Quick (formerly Amazon Quick) brings together AI assistance and connected business information. A Quick Flow gives recurring work a defined sequence: collect inputs, read approved sources, produce a draft, and take an action when one is configured. A process owner describes those steps in chat, and Quick builds the flow. A technical teammate can help confirm the data source, its access rules, and what a failed run looks like. You can start with a file and no connected write action.",
           "Use a small weekly exception brief for your first flow. Each Friday, an operations lead reads an export of open requests, identifies overdue items, and prepares a short update. The team already agrees on what overdue means. The frustrating part is making the same table each week, so automate the draft. Let the lead resolve ambiguous dates and decide what goes to the wider team.",
         ],
       },
       {
         title: "Build a weekly exceptions flow",
         paragraphs: [
-          "1. Name the flow Weekly exceptions brief. In Quick, open Flows and create a flow. Describe it with the starter prompt below or start with a blank flow and add the steps yourself. Use a synthetic export first. Agree on fields such as request ID, status, due date, and owner team, plus the reporting date and timezone. If the team needs a consistent cutoff, write it as an input or an explicit rule.",
+          "1. Name the flow Weekly exceptions brief. In Quick, choose Customize, then Flows, then Create. Describe it in chat with the starter prompt below, then review the steps Quick builds. Use a synthetic export first. Agree on fields such as request ID, status, due date, and owner team, plus the reporting date and timezone. If the team needs a consistent cutoff, write it as an input or an explicit rule.",
           "2. Add the input and source steps. A file input is a useful first pass while you learn the workflow. If a supported read connector is available, confirm that it can pull the same approved dataset and that the person running the flow has access. Scope the source to the records the report actually needs. When replacing the uploaded file, check that the connector returns the entire reporting window.",
-          "3. Add an AI step that drafts an exception brief. Use structured instructions for the summary, the overdue table, and records needing review. For counts and date comparisons that matter, calculate them in a trusted source or independently verify them. Tell the model to keep missing dates separate, show record IDs, and stop with a clear error if the input is incomplete. Review the generated flow; remove any action it added that you did not ask for.",
-          "4. Switch to Run mode and try a normal week, an empty export, and a row with an invalid due date. Include a closed request that would otherwise look overdue. Compare the result with a small hand-checked table. If the draft is wrong, fix the step that caused the error, then rerun the same fixture. Save the expected result so another teammate can repeat the check.",
-          "5. Schedule only after the workflow works with the inputs it can get unattended. In Run mode, use the scheduling control to set a recurrence, timezone, and default inputs. A flow that still needs a fresh uploaded file can stay manual until you have a reliable source. Keep the first schedule draft-only. If you add a write action later, review the schedule’s confirmation setting and keep human confirmation for changes that affect others.",
+          "3. Add an agent step that drafts an exception brief. Use structured instructions for the summary, the overdue table, and records needing review. For counts and date comparisons that matter, ask for a deterministic step, which runs the same code every time, and still spot-check the numbers. Tell the model to keep missing dates separate, show record IDs, and stop with a clear error if the input is incomplete. Review the generated flow; remove any action it added that you did not ask for.",
+          "4. Choose Run to test it with a normal week, an empty export, and a row with an invalid due date. Include a closed request that would otherwise look overdue. A test run takes real actions, so keep the flow draft-only while you test. Compare the result with a small hand-checked table. If the draft is wrong, fix the step that caused the error, then rerun the same fixture. Save the expected result so another teammate can repeat the check.",
+          "5. Schedule only after the workflow works with the inputs it can get unattended. Publish the flow, then add it to a schedule routine with a recurrence and timezone, and name the inputs it should use; the routine runs the published version. A flow that still needs a fresh uploaded file can stay manual until you have a reliable source. Keep the first schedule draft-only. If you add a write action later, any action that needs approval makes the run wait at Needs input; keep human confirmation for changes that affect others.",
         ],
       },
       {
@@ -108,18 +110,18 @@ export const pillarGuides: PillarGuide[] = [
       {
         title: "Make the next run easy to diagnose",
         paragraphs: [
-          "Give one person responsibility for checking the draft and following up on failures. Review run history after the first scheduled runs. Watch for stale source dates, expired connector authentication, or an unexpected drop in the number of rows. Write down how to pause the schedule and run the manual checklist. A flow earns its place when someone other than its builder can see what went wrong and recover.",
+          "Give one person responsibility for checking the draft and following up on failures. Review the flow's Activity tab and Mission Control after the first scheduled runs. Watch for stale source dates, expired connector authentication, or an unexpected drop in the number of rows. Write down how to pause the schedule and run the manual checklist. A flow earns its place when someone other than its builder can see what went wrong and recover.",
         ],
       },
     ],
     faqs: [
-      { question: "Do I have to write code to build a Quick Flow?", answer: "No. Start with the visual editor or a plain-language description. You may need help setting up access to a source or checking more complex business rules." },
-      { question: "Can I run the same flow every Friday?", answer: "Yes, use a weekly schedule with the right timezone and default inputs. Make sure the flow can access fresh data and that its connectors are authenticated." },
+      { question: "Do I have to write code to build a Quick Flow?", answer: "No. Describe the process in plain language and Quick builds the flow. You may need help setting up access to a source or checking more complex business rules." },
+      { question: "Can I run the same flow every Friday?", answer: "Yes. Publish it and add it to a weekly schedule routine with the right timezone, and name the inputs it should use. Make sure the flow can access fresh data and that its connectors are authenticated." },
       { question: "Should my first flow send the report automatically?", answer: "Start by generating a draft. Verify several runs, then decide with the process owner whether to add a confirmed send action." },
     ],
     sources: [
-      { label: "Creating AWS Quick Flows", href: "https://docs.aws.amazon.com/quick/latest/userguide/creating-flows.html" },
-      { label: "Scheduling AWS Quick Flows", href: "https://docs.aws.amazon.com/quick/latest/userguide/schedules-in-quick-flows.html" },
+      { label: "AWS Quick Flows", href: "https://docs.aws.amazon.com/quick/latest/userguide/working-with-flows.html" },
+      { label: "AWS Quick routines (schedules)", href: "https://docs.aws.amazon.com/quick/latest/userguide/working-with-routines.html" },
       { label: "AWS Quick integrations", href: "https://docs.aws.amazon.com/quick/latest/userguide/working-with-integrations.html" },
     ],
   },
