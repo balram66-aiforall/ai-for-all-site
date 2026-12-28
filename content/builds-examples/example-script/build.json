@@ -1,0 +1,13 @@
+{
+ "name": "Example script",
+ "kind": "script",
+ "summary": "A made-up script for the preview. It tidies a CSV file: trims spaces, drops empty rows and writes a clean copy.",
+ "tools": ["Python 3"],
+ "version": "1.0.0",
+ "license": "MIT",
+ "published": "2026-09-30",
+ "updated": "2026-09-30",
+ "changelog": [
+  { "version": "1.0.0", "date": "2026-09-30", "note": "First version." }
+ ]
+}

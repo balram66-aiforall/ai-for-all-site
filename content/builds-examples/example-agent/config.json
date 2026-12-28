@@ -1,0 +1,6 @@
+{
+  "name": "example-agent",
+  "schedule": "weekdays 08:30",
+  "tools": ["calendar.read", "files.write"],
+  "output": "briefs/"
+}
