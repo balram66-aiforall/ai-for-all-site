@@ -3,7 +3,8 @@
 //   content/builds/<slug>/           a real build: build.json (its card and page details) + README.md + its files
 //   content/builds-examples/<slug>/  made-up builds for the preview only (/prototype/builds), never for a public page
 // Writes app/prototype/builds/data/{builds,examples}.json and one .zip per build (public/builds-files/ for real builds,
-// public/prototype/builds-files/ for the made-up ones). Never hand-edit them. --check only says whether they are current.
+// public/prototype/builds-files/ for the made-up ones), plus data/catalog.json: each build's slug and zip, all the downloads,
+// ratings and comments API needs (it accepts no other slug, and holds no build's content). Never hand-edit them. --check only says whether they are current.
 // It refuses to write anything if a build breaks a rule below, including the leak guard (scripts/builds-guard.mjs).
 import { readFile, readdir, writeFile, mkdir, rm } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -181,12 +182,14 @@ export const zipOf = b => zipFiles(b.files.map(f => ({ path: `${b.slug}/${f.path
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const check = process.argv.includes('--check');
   let stale = false, failed = false;
+  const catalog = [];
   const note = msg => { stale = true; console.log(msg); };
   for (const [folder, set] of Object.entries(SETS)) {
     const { items, problems } = await readAll(folder);
     if (problems.length) { failed = true; console.log(`${folder}: BLOCKED`); for (const p of problems) console.log(' -', p); continue; }
     const dataFile = new URL(`app/prototype/builds/data/${set.data}`, ROOT), zipDir = new URL(`public/${set.zips}/`, ROOT);
     const json = JSON.stringify(items, null, 1) + '\n';
+    for (const b of items) catalog.push({ slug: b.slug, name: b.name, zip: `/${set.zips}/${b.zip}`, preview: folder !== 'builds' });
     const zips = new Map(items.map(b => [b.zip, Buffer.from(zipOf(b))]));
     const have = new Set(await readdir(zipDir).catch(() => []));
     if (check) {
@@ -201,6 +204,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       for (const n of have) if (!zips.has(n)) await rm(new URL(n, zipDir));
       console.log(`${folder}: ${items.length} build${items.length === 1 ? '' : 's'}, ${items.reduce((n, b) => n + b.files.length, 0)} files`);
     }
+  }
+  // The API tells builds apart by name alone, so a made-up build may never share one with a real build.
+  const seen = new Map();
+  for (const c of catalog) { if (seen.has(c.slug) && seen.get(c.slug) !== c.preview) { failed = true; console.log(`${c.slug}: BLOCKED\n - a real build and a made-up one share this name; rename the made-up one`); } seen.set(c.slug, c.preview); }
+  if (!failed) {
+    const catFile = new URL('app/prototype/builds/data/catalog.json', ROOT), cat = JSON.stringify(catalog, null, 1) + '\n';
+    if (check) { if (await readFile(catFile, 'utf8').catch(() => '') !== cat) note('app/prototype/builds/data/catalog.json is out of date'); }
+    else await writeFile(catFile, cat);
   }
   if (check && !stale && !failed) console.log('builds data is up to date');
   process.exitCode = failed || stale ? 1 : 0;

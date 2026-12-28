@@ -169,3 +169,60 @@
   .bd-gutter { min-width: 2.4em; padding: 14px 8px 14px 10px !important; }
   .bd-text { padding-left: 12px !important; }
 }
+
+/* ---- Downloads, ratings and comments (feedback.tsx), and the admin view (admin.tsx). ---- */
+.bd-meta-stats { margin-top: 0 !important; padding-top: 0; }
+.bd-avg { display: inline-flex; align-items: center; gap: 5px; color: #eef1f1; }
+.bd-avg svg { width: 15px; height: 15px; fill: var(--bm-gold); }
+.bd-reception { display: grid; gap: 14px; }
+.bd-rate { margin: 0; padding: 0; border: 0; min-width: 0; }
+.bd-rate legend { padding: 0; margin-bottom: 6px; color: var(--bm-muted); font-size: 13px; letter-spacing: .02em; }
+.bd-stars { display: flex; gap: 2px; margin-left: -8px; }
+.bd-stars label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.bd-stars input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.bd-stars svg { width: 26px; height: 26px; fill: none; stroke: #8b8f86; stroke-width: 1.4; stroke-linejoin: round; transition: fill .15s, stroke .15s; }
+.bd-stars svg.is-on { fill: var(--bm-gold); stroke: var(--bm-gold); }
+.bd-stars:hover label svg { fill: var(--bm-gold); stroke: var(--bm-gold); }
+.bd-stars label:hover ~ label svg { fill: none; stroke: #8b8f86; }
+.bd-stars label:has(input:focus-visible) { outline: 2px solid var(--bm-gold); outline-offset: -4px; }
+.bd-say { min-height: 1.4em; color: #c3c9cc; font-size: 14px; line-height: 1.4; }
+.bd-say:empty { min-height: 0; }
+.bd-say.is-bad { color: #f2a48f; }
+.bd-quiet { color: var(--bm-muted); font-size: 15px; }
+
+.bd-comments-n { color: var(--bm-muted); font-size: .7em; font-variant-numeric: tabular-nums; }
+.bd-form { display: grid; gap: 14px; max-width: 72ch; }
+.bd-field { display: grid; gap: 6px; }
+.bd-field > span { color: #eef1f1; font-size: 14.5px; font-weight: 500; }
+.bd-field :is(input, textarea) { width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid #3a3e42; border-radius: 0; background: #0f1215; color: #eef1f1; font: inherit; font-size: 16px; line-height: 1.5; }
+.bd-field textarea { min-height: 120px; resize: vertical; }
+.bd-field :is(input, textarea):focus-visible { outline: 2px solid var(--bm-gold); outline-offset: 1px; border-color: transparent; }
+/* Bots fill in every field they find; people never see this one. */
+.bd-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.bd-form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.bd-form-n { color: var(--bm-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+/* Busy buttons stay focusable (a disabled one would drop keyboard focus to the top of the page). */
+.bd-page .bd-button[aria-disabled="true"] { opacity: .6; cursor: progress; }
+.bd-comment-list { display: grid; gap: 0; margin-top: 28px !important; padding: 0; list-style: none; max-width: 72ch; }
+.bd-comment { display: grid; gap: 8px; padding: 18px 0; border-top: 1px solid var(--bd-edge); }
+.bd-comment-head { color: var(--bm-muted); font-size: 14px; }
+.bd-comment-head b { color: #eef1f1; font-weight: 500; overflow-wrap: anywhere; }
+.bd-comment-head time { margin-left: 8px; }
+.bd-comment-head a { color: #eef1f1; text-decoration: underline; text-decoration-color: #e6b94f66; text-underline-offset: 3px; }
+.bd-comment-body { color: #d3d8da; font-size: 15.5px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.bd-comments .bd-quiet { margin-top: 24px; }
+
+.bd-admin-wrap { padding: clamp(32px, 4vw, 56px) var(--bd-wide) clamp(88px, 10vw, 140px); }
+.bd-admin { display: grid; gap: clamp(40px, 5vw, 64px); }
+.bd-admin-key { max-width: 420px; }
+.bd-admin-bar { display: flex; flex-wrap: wrap; gap: 12px; }
+.bd-admin-table td { white-space: normal; }
+.bd-admin-table td:first-child a { font-family: inherit; font-size: 15px; }
+.bd-admin .bd-comment-list { max-width: none; }
+.bd-page .bd-delete { justify-self: start; min-height: 44px; padding: 0 16px; font-size: 14px; }
+.bd-page .bd-delete:hover { border-color: #f2a48f; color: #f2a48f; }
+@media (prefers-reduced-motion: reduce) { .bd-stars svg { transition: none; } }
+@media (max-width: 760px) { .bd-admin-wrap { padding-inline: 24px; } }
+.bd-page .bd-more { margin-top: 20px; min-height: 44px; font-size: 14.5px; }
+.bd-admin-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.bd-sender { margin-left: 8px; color: #f2c38f; }

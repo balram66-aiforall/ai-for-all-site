@@ -5,6 +5,7 @@
    once the page is live, since it does nothing without JavaScript. */
 import { useSyncExternalStore, type ReactNode } from 'react';
 import { KINDS, kindName, type BuildCard, type BuildKind } from './builds';
+import { CardStats } from './feedback';
 
 const EVENT = 'bd-url';
 const subscribe = (fn: () => void) => { addEventListener('popstate', fn); addEventListener(EVENT, fn); return () => { removeEventListener('popstate', fn); removeEventListener(EVENT, fn); }; };
@@ -60,6 +61,7 @@ export function Shelf({ builds, base }: { builds: BuildCard[]; base: string }) {
           <span className={`bd-kind bd-kind-${b.kind}`}>{kindName(b.kind)}</span><span>v{b.version}</span><span>{b.license}</span><span>{b.fileCount} file{b.fileCount === 1 ? '' : 's'}</span>
           <span>Updated <time dateTime={b.updated}>{b.updatedLabel}</time></span>
         </p>
+        <CardStats slug={b.slug} />
       </li>)}
     </ul>}
   </section>;

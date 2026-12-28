@@ -26,6 +26,6 @@ export default async function BuildPreview({ params }: Props) {
   return <>
     <link rel="preload" href="/fonts/loading/hanken-grotesk-latin-var.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
     <JsonLd data={buildData(b, BASE)} />
-    <BuildPage build={b} base={BASE} zips="/prototype/builds-files" />
+    <BuildPage build={b} base={BASE} />
   </>;
 }

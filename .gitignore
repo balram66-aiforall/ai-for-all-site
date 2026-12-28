@@ -31,6 +31,10 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example
+# local Worker secrets (the builds admin key and salt)
+.dev.vars*
+# TypeScript's incremental build cache
+tsconfig.tsbuildinfo
 
 # vercel
 .vercel

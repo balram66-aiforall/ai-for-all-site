@@ -1,15 +1,16 @@
 /* One build's page, laid out like a repository: name, kind and summary with Download .zip and View on GitHub; the file list,
    the README and how to use it; every file in full with line numbers and Copy; and an About column (what it works with,
-   version, license, dates, changelog). Everything works without JavaScript except Copy. zips: where the build's .zip files
-   are (the generator writes them). */
+   version, license, dates, downloads, rating, changelog) and the comments. Everything works without JavaScript except Copy,
+   rating and comments. The download goes through /api/builds/download, which counts it and sends the browser to the .zip. */
 import { SiteHeader, Arrow } from '../masthead/site-header';
 import { COPY, kindName, linesLabel, sizeLabel, type Build } from './builds';
 import { CopyFile } from './file-tools';
+import { Comments, DownloadLink, Reception } from './feedback';
 
 const README = 'README.md';
 function DownIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>; }
 
-export function BuildPage({ build: b, base, zips }: { build: Build; base: string; zips: string }) {
+export function BuildPage({ build: b, base }: { build: Build; base: string }) {
   const shown = b.files.filter(f => f.path !== README);
   return <div className="bm-page bd-page">
     <SiteHeader page="work" skipTo="bd-main" />
@@ -23,7 +24,7 @@ export function BuildPage({ build: b, base, zips }: { build: Build; base: string
         <h1>{b.name}</h1>
         <p className="bd-lede">{b.summary}</p>
         <div className="bd-actions">
-          <a className="bd-button bd-button-main" href={`${zips}/${b.zip}`} download={b.zip}><DownIcon />Download .zip<span className="bd-sr">, {b.zip}, {sizeLabel(b.bytes)} of files</span></a>
+          <DownloadLink slug={b.slug} zip={b.zip} size={sizeLabel(b.bytes)}><DownIcon />Download .zip</DownloadLink>
           {b.repo && <a className="bd-button" href={b.repo} rel="noopener">View on GitHub <Arrow /></a>}
         </div>
       </header>
@@ -72,6 +73,8 @@ export function BuildPage({ build: b, base, zips }: { build: Build; base: string
               </div>
             </figure>)}
           </section>}
+
+          <Comments slug={b.slug} />
         </div>
 
         <aside className="bd-about" aria-labelledby="bd-about" tabIndex={0}>
@@ -85,6 +88,7 @@ export function BuildPage({ build: b, base, zips }: { build: Build; base: string
             <div><dt>First shared</dt><dd><time dateTime={b.published}>{b.publishedLabel}</time></dd></div>
             <div><dt>Updated</dt><dd><time dateTime={b.updated}>{b.updatedLabel}</time></dd></div>
           </dl>
+          <Reception slug={b.slug} name={b.name} />
           <h3>Changelog</h3>
           <ol className="bd-changelog">{b.changelog.map(c => <li key={c.version}>
             <p><b>{c.version}</b> <time dateTime={c.date}>{c.dateLabel}</time></p>
