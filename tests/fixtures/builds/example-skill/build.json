@@ -1,0 +1,20 @@
+{
+ "name": "Example skill",
+ "kind": "skill",
+ "summary": "A made-up skill for the preview. It turns rough notes into a short weekly update with the same headings every week.",
+ "tools": ["Claude Code", "Kiro", "AWS Quick"],
+ "version": "1.2.0",
+ "license": "MIT",
+ "published": "2026-11-02",
+ "updated": "2026-12-20",
+ "repo": "https://github.com/balram66-aiforall/ai-for-all-site",
+ "install": [
+  { "tool": "Claude Code", "steps": "Download the zip and unzip it into your skills folder:\n\n```text\n~/.claude/skills/example-skill/\n```\n\nStart a new session; the skill loads when a request matches its description." },
+  { "tool": "AWS Quick", "steps": "Open **Customize > Skills**, choose **Create**, and paste the contents of `SKILL.md`. Add `templates/report.md` as a reference file." }
+ ],
+ "changelog": [
+  { "version": "1.2.0", "date": "2026-12-20", "note": "Adds a template for the report's layout." },
+  { "version": "1.1.0", "date": "2026-11-18", "note": "Asks for the week's dates when they are missing." },
+  { "version": "1.0.0", "date": "2026-11-02", "note": "First version." }
+ ]
+}

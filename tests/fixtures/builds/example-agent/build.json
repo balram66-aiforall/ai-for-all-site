@@ -1,0 +1,14 @@
+{
+ "name": "Example agent",
+ "kind": "agent",
+ "summary": "A made-up agent for the preview. It prepares a one-page brief before each meeting on your calendar.",
+ "tools": ["Kiro"],
+ "version": "0.3.1",
+ "license": "Apache-2.0",
+ "published": "2026-10-11",
+ "updated": "2026-12-04",
+ "changelog": [
+  { "version": "0.3.1", "date": "2026-12-04", "note": "Skips meetings that have no agenda." },
+  { "version": "0.3.0", "date": "2026-10-11", "note": "First shared version." }
+ ]
+}
