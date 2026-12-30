@@ -1,5 +1,7 @@
 // The builds pages (Balram, Dec 28: "a page to share the builds, like my github repos"; "lets build the page alone first").
-// While a preview they live at /prototype/builds with made-up builds, plus /prototype/builds-empty for the empty list.
+// While a preview they live at /prototype/builds, plus /prototype/builds-empty for the empty list. The checks run on the
+// made-up builds in tests/fixtures/builds/: build the site with them first (node scripts/build-builds.mjs --fixtures, then the
+// site build, then node scripts/build-builds.mjs to take them out of the data again).
 // Usage: TEST_URL=http://localhost:3215 EVIDENCE_DIR=<dir>/ node tests/builds-checks.mjs
 import {chromium,expect} from '@playwright/test';
 import assert from 'node:assert/strict';
@@ -8,11 +10,11 @@ import {createRequire} from 'node:module';
 import {mkdir,mkdtemp,writeFile,rm,symlink} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
-import {exampleBuilds as builds} from '../app/prototype/builds/examples.ts';
 import {builds as real,COPY,KINDS} from '../app/prototype/builds/builds.ts';
 import {zipFiles,crc32} from '../app/prototype/builds/zip.ts';
 import {readAll,markdown} from '../scripts/build-builds.mjs';
 import {leaksIn} from '../scripts/builds-guard.mjs';
+const {items:builds}=await readAll(new URL('./fixtures/builds/',import.meta.url));
 const require=createRequire(import.meta.url);
 const BASE='/prototype/builds';
 const base=process.env.TEST_URL||'http://localhost:3215';

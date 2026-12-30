@@ -1,9 +1,10 @@
 // Builds the data for the builds pages (skills, agents and scripts Balram shares) from their folders.
-// Usage: node scripts/build-builds.mjs [--check]
+// Usage: node scripts/build-builds.mjs [--check] [--fixtures]
 //   content/builds/<slug>/           a real build: build.json (its card and page details) + README.md + its files
-//   content/builds-examples/<slug>/  made-up builds for the preview only (/prototype/builds), never for a public page
+//   tests/fixtures/builds/<slug>/    made-up builds the tests run on. Only --fixtures puts them in the data (for a test build
+//                                    of the site); without it they are taken out again, so the committed data never holds one.
 // Writes app/prototype/builds/data/{builds,examples}.json and one .zip per build (public/builds-files/ for real builds,
-// public/prototype/builds-files/ for the made-up ones), plus data/catalog.json: each build's slug and zip, all the downloads,
+// public/prototype/builds-files/ for the made-up ones, which git ignores), plus data/catalog.json: each build's slug and zip, all the downloads,
 // ratings and comments API needs (it accepts no other slug, and holds no build's content). Never hand-edit them. --check only says whether they are current.
 // It refuses to write anything if a build breaks a rule below, including the leak guard (scripts/builds-guard.mjs).
 import { readFile, readdir, writeFile, mkdir, rm } from 'node:fs/promises';
@@ -18,7 +19,7 @@ export const KINDS = ['skill', 'agent', 'script'];
 export const LICENSES = ['MIT', 'Apache-2.0', 'CC-BY-4.0'];
 export const SETS = {
   builds: { data: 'builds.json', zips: 'builds-files' },
-  'builds-examples': { data: 'examples.json', zips: 'prototype/builds-files' },
+  fixtures: { data: 'examples.json', zips: 'prototype/builds-files', source: new URL('tests/fixtures/builds/', ROOT) },
 };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const LANGS = { md: 'Markdown', py: 'Python', sh: 'Shell', zsh: 'Shell', js: 'JavaScript', mjs: 'JavaScript', ts: 'TypeScript',
@@ -180,12 +181,12 @@ export async function readAll(folder) {
 export const zipOf = b => zipFiles(b.files.map(f => ({ path: `${b.slug}/${f.path}`, text: f.text })), b.updated);
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const check = process.argv.includes('--check');
+  const check = process.argv.includes('--check'), withFixtures = process.argv.includes('--fixtures');
   let stale = false, failed = false;
   const catalog = [];
   const note = msg => { stale = true; console.log(msg); };
   for (const [folder, set] of Object.entries(SETS)) {
-    const { items, problems } = await readAll(folder);
+    const { items, problems } = folder === 'fixtures' && !withFixtures ? { items: [], problems: [] } : await readAll(set.source ?? folder);
     if (problems.length) { failed = true; console.log(`${folder}: BLOCKED`); for (const p of problems) console.log(' -', p); continue; }
     const dataFile = new URL(`app/prototype/builds/data/${set.data}`, ROOT), zipDir = new URL(`public/${set.zips}/`, ROOT);
     const json = JSON.stringify(items, null, 1) + '\n';

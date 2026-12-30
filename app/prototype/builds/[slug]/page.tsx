@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { JsonLd } from '../../../seo';
 import { BuildPage } from '../build-page';
-import { exampleBuilds } from '../examples';
+import { previewBuilds } from '../examples';
 import { buildData, buildMetadata } from '../meta';
 import '../../loading/loading.css';
 import '../../masthead/masthead.css';
@@ -10,10 +10,10 @@ import '../builds.css';
 
 const BASE = '/prototype/builds';
 type Props = { params: Promise<{ slug: string }> };
-const find = (slug: string) => exampleBuilds.find(b => b.slug === slug);
+const find = (slug: string) => previewBuilds.find(b => b.slug === slug);
 
 // Only builds that exist get a page; any other name answers 404.
-export function generateStaticParams() { return exampleBuilds.map(b => ({ slug: b.slug })); }
+export function generateStaticParams() { return previewBuilds.map(b => ({ slug: b.slug })); }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const b = find((await params).slug);

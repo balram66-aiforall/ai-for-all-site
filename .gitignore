@@ -53,3 +53,6 @@ next-env.d.ts
 /live-*.png
 /assets/
 /index.html
+
+# zips of the made-up test builds (scripts/build-builds.mjs --fixtures)
+public/prototype/builds-files/

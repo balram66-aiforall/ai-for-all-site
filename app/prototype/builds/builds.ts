@@ -1,6 +1,6 @@
 /* The builds pages: skills, agents and scripts Balram shares, each with its files, like a repository (Balram, Dec 28: "a page to
    share the builds, like my github repos"; then "lets build the page alone first"). The data comes from content/builds/ through
-   scripts/build-builds.mjs. Made-up builds for the preview live apart, in examples.ts, so a public page can never import them. */
+   scripts/build-builds.mjs. Made-up test builds live apart, in examples.ts, so a public page can never import them. */
 import data from './data/builds.json' with { type: 'json' };
 
 export type BuildKind = 'skill' | 'agent' | 'script';

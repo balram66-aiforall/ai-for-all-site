@@ -12,9 +12,11 @@ import {createRequire} from 'node:module';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {LIMITS,cleanName,cleanBody,cleanStars,isBot,average,network,clip} from '../app/api/builds/rules.ts';
-import {exampleBuilds as builds} from '../app/prototype/builds/examples.ts';
+import {readAll} from '../scripts/build-builds.mjs';
 const require=createRequire(import.meta.url);
-const catalog=JSON.parse(await readFile(new URL('../app/prototype/builds/data/catalog.json',import.meta.url),'utf8'));
+// The site under test is built with the made-up builds in tests/fixtures/builds/ (see tests/builds-checks.mjs); the API knows them after the real ones.
+const {items:builds}=await readAll(new URL('./fixtures/builds/',import.meta.url));
+const catalog=[...JSON.parse(await readFile(new URL('../app/prototype/builds/data/catalog.json',import.meta.url),'utf8')),...builds.map(b=>({slug:b.slug,name:b.name,zip:`/prototype/builds-files/${b.zip}`,preview:true}))];
 const base=process.env.TEST_URL||'http://localhost:3215';
 const KEY=process.env.ADMIN_KEY||(await readFile(new URL('../.dev.vars',import.meta.url),'utf8').catch(()=>'')).match(/^BUILDS_ADMIN_KEY=(.*)$/m)?.[1]||'';
 const root=process.env.EVIDENCE_DIR||(tmpdir()+'/builds-evidence/');
